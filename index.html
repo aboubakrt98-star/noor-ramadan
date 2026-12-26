@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103d30">
+  <meta name="description" content="NOOR RAMADAN — La lumière qui accompagne ton Ramadan.">
+  <title>Noor Ramadan</title>
+  <link rel="preconnect" href="https://api.aladhan.com">
+  <link rel="preconnect" href="https://api.alquran.cloud">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Accueil Noor Ramadan"><span class="brand-mark">☾</span><span>NOOR <b>RAMADAN</b><small>La lumière qui accompagne ton Ramadan</small></span></a>
+    <button id="themeToggle" class="icon-btn" aria-label="Changer le thème">☼</button>
+  </header>
+
+  <main id="app">
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1>Un Ramadan<br><em>plein de lumière.</em></h1>
+        <p id="todayLine">Chargement des dates…</p>
+        <div class="hero-bottom"><span id="ramadanDay" class="day-pill">Ramadan • —</span><span id="cityHero">Abidjan, Côte d’Ivoire</span></div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">TON QUOTIDIEN</span><h2>Prochaine prière</h2></div><span class="moon">✦</span></div>
+      <article class="card next-card">
+        <div><span class="muted" id="nextPrayerLabel">Chargement…</span><strong id="nextPrayerTime">--:--</strong><small id="countdown">Calcul du compte à rebours…</small></div>
+        <div class="prayer-symbol">☾</div>
+      </article>
+      <div class="grid-two">
+        <article class="mini-card"><span>🌅 Suhoor / Fajr</span><strong id="suhoorCountdown">--:--:--</strong><small id="suhoorTime">Fajr : --:--</small></article>
+        <article class="mini-card"><span>🌇 Iftar / Maghrib</span><strong id="iftarCountdown">--:--:--</strong><small id="iftarTime">Maghrib : --:--</small></article>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">POUR AUJOURD’HUI</span><h2>Un rappel spirituel</h2></div></div>
+      <article class="card quote-card"><span class="quote-label">✧ VERSET DU JOUR</span><p id="dailyVerseArabic" class="arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</p><p id="dailyVerse">« À côté de la difficulté est, certes, une facilité. »</p><small id="dailyVerseRef">Coran, 94:6</small></article>
+      <article class="card quote-card"><span class="quote-label">✧ HADITH DU JOUR</span><p id="dailyHadith">« Les actes ne valent que par les intentions. »</p><small id="dailyHadithRef">Rapporté par Al-Bukhari et Muslim</small></article>
+    </section>
+
+    <section id="prayers" class="screen">
+      <div class="page-intro"><span class="eyebrow">LES HORAIRES</span><h1>Prières &amp; Ramadan</h1><p>Des horaires calculés automatiquement pour ta ville.</p></div>
+      <article class="card city-card"><label for="citySelect">Ta ville</label><select id="citySelect">
+        <option>Abidjan</option><option>Bouaké</option><option>Yamoussoukro</option><option>Korhogo</option><option>San Pedro</option><option>Dakar</option><option>Bamako</option><option>Conakry</option><option>Ouagadougou</option><option>Niamey</option>
+      </select><p id="apiStatus" class="status">Récupération des horaires…</p></article>
+      <div class="section-heading"><div><span class="eyebrow">AUJOURD’HUI</span><h2>Les cinq prières</h2></div><button id="refreshPrayer" class="text-btn">Actualiser ↻</button></div>
+      <div id="prayerList" class="card prayer-list"><p class="muted">Chargement des horaires…</p></div>
+      <div class="section-heading"><div><span class="eyebrow">TES OBJECTIFS</span><h2>Mes prières du jour</h2></div></div>
+      <div id="prayerChecks" class="card check-list"></div>
+      <div class="section-heading"><div><span class="eyebrow">PLANIFIER</span><h2>Calendrier du Ramadan</h2></div></div>
+      <p class="muted small">Les horaires sont fournis par Aladhan. Le calendrier se charge lorsque les données du mois sont disponibles.</p>
+      <div id="ramadanCalendar" class="card calendar-wrap"><p class="muted">Chargement du calendrier…</p></div>
+    </section>
+
+    <section id="quran" class="screen">
+      <div class="page-intro"><span class="eyebrow">LA PAROLE D’ALLAH</span><h1>Le Saint Coran</h1><p>Lis, médite et avance à ton rythme.</p></div>
+      <div id="surahBrowser">
+        <input id="surahSearch" class="search" type="search" placeholder="Rechercher une sourate…">
+        <div id="surahList" class="surah-list card"><p class="muted">Chargement des 114 sourates…</p></div>
+      </div>
+      <div id="surahReader" class="card hidden">
+        <button id="backSurahs" class="text-btn">← Toutes les sourates</button>
+        <h2 id="surahTitle">Sourate</h2><p id="surahInfo" class="muted"></p>
+        <div id="verses" class="verses"><p class="muted">Chargement des versets…</p></div>
+      </div>
+    </section>
+
+    <section id="duas" class="screen">
+      <div class="page-intro"><span class="eyebrow">INVOCATIONS &amp; RAPPELS</span><h1>Douas &amp; Adhkars</h1><p>Des paroles pour nourrir le cœur.</p></div>
+      <article class="card dua-card"><span class="quote-label">DOUA À MÉDITER</span><h2 id="duaTitle">Invocation</h2><p id="duaArabic" class="arabic">اللَّهُمَّ تَقَبَّلْ مِنَّا</p><p id="duaTranslit" class="translit"></p><p id="duaTranslation"></p><button id="newDua" class="gold-btn">Nouvelle doua ✦</button></article>
+      <div class="section-heading"><div><span class="eyebrow">À RETENIR</span><h2>Invocations essentielles</h2></div></div>
+      <div id="duaLibrary" class="dua-library"></div>
+      <div class="section-heading"><div><span class="eyebrow">APRÈS LA PRIÈRE</span><h2>Adhkars</h2></div></div>
+      <article class="card"><p><b>سُبْحَانَ اللَّهِ</b> — SubhanAllah (33 fois)</p><p><b>الْحَمْدُ لِلَّهِ</b> — Alhamdulillah (33 fois)</p><p><b>اللَّهُ أَكْبَرُ</b> — Allahu Akbar (34 fois)</p></article>
+    </section>
+
+    <section id="more" class="screen">
+      <div class="page-intro"><span class="eyebrow">OUTILS &amp; PROGRESSION</span><h1>Mon espace</h1><p>De petites actions, un grand chemin.</p></div>
+      <div class="section-heading"><div><span class="eyebrow">RAPPEL D’ALLAH</span><h2>Tasbih électronique</h2></div></div>
+      <article class="card tasbih-card"><div class="tasbih-choice"><button class="active" data-dhikr="SubhanAllah">SubhanAllah</button><button data-dhikr="Alhamdulillah">Alhamdulillah</button><button data-dhikr="Allahu Akbar">Allahu Akbar</button></div><div id="tasbihCount" class="tasbih-count">0</div><p id="tasbihName">SubhanAllah</p><div class="goal-row"><label for="tasbihGoal">Objectif</label><select id="tasbihGoal"><option value="33">33</option><option value="99">99</option></select><span id="tasbihProgress">0 / 33</span></div><button id="tasbihTap" class="tasbih-button">TAP</button><button id="tasbihReset" class="text-btn">Réinitialiser</button></article>
+
+      <div class="section-heading"><div><span class="eyebrow">LES BEAUX NOMS</span><h2>Les 99 noms d’Allah</h2></div></div>
+      <input id="namesSearch" class="search" type="search" placeholder="Rechercher un nom…">
+      <div id="namesList" class="names-grid"></div>
+
+      <div class="section-heading"><div><span class="eyebrow">MES EFFORTS</span><h2>Bonnes actions du jour</h2></div></div>
+      <article class="card"><div class="progress-track"><span id="goodProgress"></span></div><p id="goodProgressText" class="muted small">0 % accompli</p><div id="goodActions" class="check-list"></div></article>
+
+      <div class="section-heading"><div><span class="eyebrow">MON JEÛNE</span><h2>Suivi des 30 jours</h2></div></div>
+      <article class="card"><div class="progress-track"><span id="fastProgress"></span></div><p id="fastProgressText" class="muted small">0 / 30 jours cochés</p><div id="fastGrid" class="fast-grid"></div></article>
+
+      <div class="section-heading"><div><span class="eyebrow">DONNER &amp; PARTAGER</span><h2>Calculateur de Zakat</h2></div></div>
+      <article class="card zakat-card"><label for="zakatAmount">Somme éligible (FCFA)</label><input id="zakatAmount" type="number" min="0" placeholder="Ex. 500000"><div class="zakat-result"><span>Zakat estimée (2,5 %)</span><strong id="zakatResult">0 FCFA</strong></div><p class="muted small">La Zakat al-Fitr est une aumône obligatoire liée à la fin du Ramadan. Son montant dépend des références locales et des autorités religieuses de ton pays. Renseigne-toi auprès de ta mosquée.</p></article>
+
+      <div class="section-heading"><div><span class="eyebrow">DIRECTION DE LA PRIÈRE</span><h2>Qibla</h2></div></div>
+      <article class="card qibla-card"><div id="qiblaCompass" class="compass"><span class="compass-n">N</span><span class="needle">▲</span><span class="kaaba">◆</span></div><strong id="qiblaAngle">Direction : —</strong><p id="qiblaStatus" class="muted small">Chargement de la direction…</p></article>
+
+      <div class="section-heading"><div><span class="eyebrow">LE PROJET</span><h2>À propos de Noor Ramadan</h2></div></div>
+      <article class="card about-card"><div class="about-mark">☾</div><h2>NOOR RAMADAN</h2><p><i>La lumière qui accompagne ton Ramadan.</i></p><p>Une application pensée pour t’accompagner dans tes prières, ta lecture du Coran, tes invocations et tes bonnes actions pendant le mois béni.</p><div class="creator-details"><p><b>Développé par :</b> Abou TRAORÉ</p><p><b>Téléphone / WhatsApp :</b> <a href="https://wa.me/2250554358460" target="_blank" rel="noopener">+225 0554358460</a></p><p><b>E-mail :</b> <a href="mailto:boubakartraore4042@gmail.com">boubakartraore4042@gmail.com</a></p><a class="gold-btn contact-button" href="https://wa.me/2250554358460" target="_blank" rel="noopener">Me contacter sur WhatsApp</a></div><p class="muted small">Les horaires et contenus en ligne dépendent des services gratuits utilisés. Vérifie les horaires auprès de ta mosquée locale. Qu’Allah accepte nos œuvres.</p></article>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© 2026 Abou TRAORÉ - NOOR RAMADAN. Tous droits réservés.</p><small>Version 1.0</small></footer>
+
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <button class="nav-item active" data-screen="home"><span>⌂</span>Accueil</button>
+    <button class="nav-item" data-screen="prayers"><span>◷</span>Prières</button>
+    <button class="nav-item" data-screen="quran"><span>۞</span>Coran</button>
+    <button class="nav-item" data-screen="duas"><span>♡</span>Douas</button>
+    <button class="nav-item" data-screen="more"><span>☷</span>Plus</button>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Noor Ramadan est prêt !"))
+      .catch(error => console.error("Erreur Service Worker :", error));
+  });
+}
+</script>
+</body>
+</html>
